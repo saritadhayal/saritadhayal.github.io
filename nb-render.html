@@ -8,6 +8,6 @@ const blobs=[];for(const [x,b] of S){const html=`<div xmlns="http://www.w3.org/1
 const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});await new Promise(r=>setTimeout(r,300));
 const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0);const bl=await new Promise(r=>c.toBlob(r,'image/png'));blobs.push(bl);const im=document.createElement('img');im.src=URL.createObjectURL(bl);im.style.width='300px';im.style.margin='4px';document.getElementById('out').appendChild(im)}
 window.__blobs=blobs;document.getElementById('st').textContent='done '+blobs.length;
-if(window.opener){window.opener.postMessage({blobs},'https://www.linkedin.com');document.getElementById('st').textContent='sent to LinkedIn: '+blobs.length;setTimeout(()=>window.close(),1500)}
-})().catch(e=>{document.getElementById('st').textContent='error '+e;if(window.opener)window.opener.postMessage('error '+e,'https://www.linkedin.com')});
+if(window.opener){window.opener.postMessage({blobs},'*');document.getElementById('st').textContent='sent to LinkedIn: '+blobs.length;setTimeout(()=>window.close(),1500)}
+})().catch(e=>{document.getElementById('st').textContent='error '+e;if(window.opener)window.opener.postMessage('error '+e,'*')});
 </script></body></html>
