@@ -167,9 +167,21 @@ h2 .serif{font-style:italic}
 .gal:hover button:nth-child(3){transform:translateX(250px) rotate(11deg)}
 .gal button:hover{z-index:5!important;transform:translateY(-30px) scale(1.04) rotate(0)!important}
 .ntext p{color:var(--mut);font-size:17px;margin:18px 0 26px}
-.ntext ul{list-style:none;display:grid;gap:10px;margin-bottom:30px}
+.ntext ul{list-style:none;display:grid;gap:10px;margin-bottom:30px;min-height:110px}
 .ntext li{display:flex;gap:12px;align-items:center;color:var(--tx)}
 .ntext li:before{content:"✓";width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(15,157,110,.12);color:var(--em);font-weight:700;font-size:13px}
+.ntabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.ntabs button{font:inherit;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--tx);cursor:pointer;transition:.3s var(--ease);display:inline-flex;gap:7px;align-items:center}
+.ntabs button:hover{border-color:var(--em);transform:translateY(-2px)}
+.ntabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ntabs button small{font-size:11.5px;opacity:.65;font-weight:500}
+.gal.two button:nth-child(1){transform:translateX(-120px) rotate(-6deg);z-index:1}
+.gal.two button:nth-child(2){transform:translateX(120px) rotate(6deg);z-index:2}
+.gal.two:hover button:nth-child(1){transform:translateX(-170px) rotate(-8deg)}
+.gal.two:hover button:nth-child(2){transform:translateX(170px) rotate(8deg)}
+.gal button{animation:dealin .8s var(--ease) both}
+.gal button:nth-child(2){animation-delay:.08s}.gal button:nth-child(3){animation-delay:.16s}
+@keyframes dealin{from{opacity:0;translate:0 40px}}
 /* flashcards */
 .fc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{perspective:1200px;height:230px;cursor:pointer;background:none;border:0;font:inherit;text-align:left}
@@ -292,6 +304,7 @@ footer a:hover{color:var(--ink)}
   .gal{height:400px}.gal button{width:210px}
   .gal button:nth-child(1){transform:translateX(-90px) rotate(-8deg)}.gal button:nth-child(3){transform:translateX(90px) rotate(8deg)}
   .gal:hover button:nth-child(1){transform:translateX(-100px) rotate(-10deg)}.gal:hover button:nth-child(3){transform:translateX(100px) rotate(10deg)}
+  .gal.two button:nth-child(1),.gal.two:hover button:nth-child(1){transform:translateX(-70px) rotate(-6deg)}.gal.two button:nth-child(2),.gal.two:hover button:nth-child(2){transform:translateX(70px) rotate(6deg)}
   .panel{right:16px;bottom:96px}.fab{right:16px;bottom:16px}.fab .hello{display:none}
 }
 </style>
@@ -392,16 +405,13 @@ footer a:hover{color:var(--ink)}
   <div class="wrap notes">
     <div class="ntext rv">
       <span class="eyebrow">Free NEET notes</span>
-      <h2>Hand-written notes, <span class="serif gt">in Hindi</span></h2>
-      <p>Short, exam-focused revision pages built around topics NEET has asked again and again. Light on text, big on clarity.</p>
-      <ul><li>DNA structure, Chargaff's rule &amp; key measurements</li><li>Replication and the genetic code</li><li>Flowcharts and labelled diagrams you can recall fast</li></ul>
-      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/feed/update/urn:li:activity:7533359981698379777/" target="_blank" rel="noopener">See the post</a></div>
+      <h2>Hand-written notes, <span class="serif gt">English + Hindi</span></h2>
+      <p>Short, exam-focused revision pages on the topics NEET asks again and again, with every technical term in English and Hindi. Pick a topic, then tap a page to read it.</p>
+      <div class="ntabs" id="ntabs"></div>
+      <ul id="nlist"></ul>
+      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
     </div>
-    <div class="gal rv d1" id="gal">
-      <button data-i="0" aria-label="Open note 1"><img src="notes/dna-1.webp" alt="DNA structure notes in Hindi" loading="lazy" width="720" height="900"></button>
-      <button data-i="1" aria-label="Open note 2"><img src="notes/dna-2.webp" alt="DNA replication notes in Hindi" loading="lazy" width="720" height="900"></button>
-      <button data-i="2" aria-label="Open note 3"><img src="notes/dna-3.webp" alt="Genetic code notes in Hindi" loading="lazy" width="720" height="900"></button>
-    </div>
+    <div class="gal rv d1" id="gal"></div>
   </div>
 </section>
 
@@ -542,10 +552,23 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 ['Digestion','Largest gland in the human body?','Liver','It secretes bile, which emulsifies fats.'],
 ['Molecular basis','Who proposed the lac operon model?','Jacob & Monod','An inducible operon in E. coli, switched on by lactose.']];
 const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.createElement('button');b.className='card rv'+(i%4?' d'+(i%4):'');b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><div class="qq">${c[1]}</div><span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[2]}</div><p>${c[3]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');fcEl.appendChild(b);io.observe(b)});
+/* notes library */
+const TOPICS=[
+ {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3']},
+ {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2']},
+ {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2']},
+ {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2']},
+ {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2']}];
+let imgs=[];const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
+TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} <small>${t.imgs.length} pages</small>`;b.onclick=()=>pick(i);ntabs.appendChild(b)});
+function pick(i){const t=TOPICS[i];imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+nlist.innerHTML=t.pts.map(x=>`<li>${x}</li>`).join('');gal.classList.toggle('two',imgs.length===2);
+gal.innerHTML=imgs.map((u,j)=>`<button data-i="${j}" aria-label="Open ${t.n} page ${j+1}"><img src="${u}" alt="${t.n} notes, page ${j+1}" width="720" height="900"></button>`).join('');
+gal.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i))}
 /* lightbox */
-const imgs=['notes/dna-1.webp','notes/dna-2.webp','notes/dna-3.webp'],lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
 const show=i=>{cur=(i+imgs.length)%imgs.length;li.src=imgs[cur];lb.classList.add('on')};
-document.querySelectorAll('#gal button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+pick(0);
 document.getElementById('openNotes').onclick=()=>show(0);
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(cur-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
