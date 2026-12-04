@@ -307,6 +307,14 @@ footer a:hover{color:var(--ink)}
   .gal.two button:nth-child(1),.gal.two:hover button:nth-child(1){transform:translateX(-70px) rotate(-6deg)}.gal.two button:nth-child(2),.gal.two:hover button:nth-child(2){transform:translateX(70px) rotate(6deg)}
   .panel{right:16px;bottom:96px}.fab{right:16px;bottom:16px}.fab .hello{display:none}
 }
+.pdfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:34px}
+.pdfc{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);transition:transform .5s var(--ease),box-shadow .5s;color:var(--ink);text-decoration:none}
+.pdfc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -25px rgba(13,31,26,.35)}
+.pdfc h3{font-size:19px;line-height:1.25;margin:4px 0 0}
+.pdft{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--coral);padding:5px 10px;border-radius:999px}
+.pdfh{color:var(--em);font-size:15px}.pdfm{color:var(--mut);font-size:13.5px}
+.pdfd{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--em)}
+.pdfd svg{width:16px;height:16px;transition:transform .4s var(--ease)}.pdfc:hover .pdfd svg{transform:translateY(3px)}
 </style>
 </head>
 <body>
@@ -315,7 +323,7 @@ footer a:hover{color:var(--ink)}
 
 <nav class="nav">
   <a href="#top" class="brand">Sarita <em class="gt">Dhayal</em></a>
-  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#credentials">Credentials</a>
+  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#pdfs">PDF Notes</a><a class="l" href="#credentials">Credentials</a>
   <a class="cta-s" href="#contact">Let's talk <span>→</span></a>
 </nav>
 
@@ -412,6 +420,17 @@ footer a:hover{color:var(--ink)}
       <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
     </div>
     <div class="gal rv d1" id="gal"></div>
+  </div>
+</section>
+
+<section id="pdfs" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <span class="eyebrow">Detailed PDF notes</span>
+      <h2>Full NEET chapter notes, <span class="serif gt">free to download</span></h2>
+      <p>Complete NCERT-based notes for each topic: detailed theory, labelled diagrams, comparison tables, NEET tips, a high-yield checklist, and 16 NEET-pattern practice MCQs with an explained answer key. Every technical term is in English (Hindi).</p>
+    </div>
+    <div class="pdfg"><a class="pdfc rv" href="pdfs/molecular-basis-of-inheritance.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 7 pages</span><h3>Molecular Basis of Inheritance</h3><span class="pdfh">वंशागति का आणविक आधार</span><span class="pdfm">Class 12 · Ch 5 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/principles-of-inheritance.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Principles of Inheritance & Variation</h3><span class="pdfh">वंशागति तथा विविधता</span><span class="pdfm">Class 12 · Ch 4 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/body-fluids-and-circulation.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Body Fluids & Circulation</h3><span class="pdfh">शरीर द्रव तथा परिसंचरण</span><span class="pdfm">Class 11 · Ch 15 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/photosynthesis-in-higher-plants.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 7 pages</span><h3>Photosynthesis in Higher Plants</h3><span class="pdfh">उच्च पादपों में प्रकाश-संश्लेषण</span><span class="pdfm">Class 11 · Ch 11 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/cell-cycle-and-cell-division.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Cell Cycle & Cell Division</h3><span class="pdfh">कोशिका चक्र और कोशिका विभाजन</span><span class="pdfm">Class 11 · Ch 10 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a></div>
   </div>
 </section>
 
