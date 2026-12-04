@@ -318,6 +318,13 @@ footer a:hover{color:var(--ink)}
 .pvb .pg img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 .pvb .pg:after{content:"";position:absolute;inset:0}
 @media print{.pv{display:none!important}}
+.fnc{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;width:100%;max-width:300px;margin:0 0 26px;padding:22px 24px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);font:inherit;color:var(--ink);cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s}
+.fnc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -25px rgba(13,31,26,.35)}
+.fnt{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--coral);padding:5px 10px;border-radius:999px}
+.fnc b{font-size:19px;line-height:1.25;margin-top:3px}
+.fnh{color:var(--em);font-size:15px}.fnm{color:var(--mut);font-size:13.5px}
+.fno{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--em);font-size:14.5px}
+.fno svg{width:16px;height:16px;transition:transform .4s var(--ease)}.fnc:hover .fno svg{transform:translateX(4px)}
 </style>
 </head>
 <body>
@@ -419,8 +426,8 @@ footer a:hover{color:var(--ink)}
       <h2>Hand-written notes, <span class="serif gt">English + Hindi</span></h2>
       <p>Short, exam-focused revision pages on the topics NEET asks again and again, with every technical term in English and Hindi. Pick a topic, then tap a page to read it.</p>
       <div class="ntabs" id="ntabs"></div>
-      <ul id="nlist"></ul>
-      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><button class="btn btn-g" id="moreNotes">More notes <small id="mnc" style="opacity:.6;font-weight:500"></small></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
+      <ul id="nlist"></ul><button class="fnc" id="moreNotes" aria-label="Read the full chapter notes"><span class="fnt" id="fnt"></span><b id="fnn"></b><span class="fnh" id="fnh"></span><span class="fnm" id="fnm"></span><span class="fno">Read full notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button>
+      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
     </div>
     <div class="gal rv d1" id="gal"></div>
   </div>
@@ -566,14 +573,14 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.createElement('button');b.className='card rv'+(i%4?' d'+(i%4):'');b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><div class="qq">${c[1]}</div><span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[2]}</div><p>${c[3]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');fcEl.appendChild(b);io.observe(b)});
 /* notes library */
 const TOPICS=[
- {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'molecular-basis-of-inheritance',fp:7,ft:'Molecular Basis of Inheritance'},
- {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'principles-of-inheritance',fp:6,ft:'Principles of Inheritance &amp; Variation'},
- {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'body-fluids-and-circulation',fp:6,ft:'Body Fluids &amp; Circulation'},
- {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'photosynthesis-in-higher-plants',fp:7,ft:'Photosynthesis in Higher Plants'},
- {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2'],full:'cell-cycle-and-cell-division',fp:6,ft:'Cell Cycle &amp; Cell Division'}];
+ {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'molecular-basis-of-inheritance',fh:'वंशागति का आणविक आधार',fc:'Class 12 · Ch 5',fp:7,ft:'Molecular Basis of Inheritance'},
+ {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'principles-of-inheritance',fh:'वंशागति तथा विविधता के सिद्धांत',fc:'Class 12 · Ch 4',fp:6,ft:'Principles of Inheritance &amp; Variation'},
+ {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'body-fluids-and-circulation',fh:'शरीर द्रव तथा परिसंचरण',fc:'Class 11 · Ch 15',fp:6,ft:'Body Fluids &amp; Circulation'},
+ {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'photosynthesis-in-higher-plants',fh:'उच्च पादपों में प्रकाश-संश्लेषण',fc:'Class 11 · Ch 11',fp:7,ft:'Photosynthesis in Higher Plants'},
+ {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2'],full:'cell-cycle-and-cell-division',fh:'कोशिका चक्र और कोशिका विभाजन',fc:'Class 11 · Ch 10',fp:6,ft:'Cell Cycle &amp; Cell Division'}];
 let imgs=[],curT=0;const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
 TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} <small>${t.imgs.length} pages</small>`;b.onclick=()=>pick(i);ntabs.appendChild(b)});
-function pick(i){const t=TOPICS[i];curT=i;document.getElementById('mnc').textContent='· full chapter, '+t.fp+' pages';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+function pick(i){const t=TOPICS[i];curT=i;document.getElementById('fnt').textContent='Full notes · '+t.fp+' pages';document.getElementById('fnn').innerHTML=t.ft;document.getElementById('fnh').textContent=t.fh;document.getElementById('fnm').textContent=t.fc+' · 16 NEET MCQs + answers';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
 nlist.innerHTML=t.pts.map(x=>`<li>${x}</li>`).join('');gal.classList.toggle('two',imgs.length===2);
 gal.innerHTML=imgs.map((u,j)=>`<button data-i="${j}" aria-label="Open ${t.n} page ${j+1}"><img src="${u}" alt="${t.n} notes, page ${j+1}" width="720" height="900"></button>`).join('');
 gal.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i))}
