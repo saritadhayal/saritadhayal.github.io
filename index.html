@@ -307,14 +307,17 @@ footer a:hover{color:var(--ink)}
   .gal.two button:nth-child(1),.gal.two:hover button:nth-child(1){transform:translateX(-70px) rotate(-6deg)}.gal.two button:nth-child(2),.gal.two:hover button:nth-child(2){transform:translateX(70px) rotate(6deg)}
   .panel{right:16px;bottom:96px}.fab{right:16px;bottom:16px}.fab .hello{display:none}
 }
-.pdfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:34px}
-.pdfc{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);transition:transform .5s var(--ease),box-shadow .5s;color:var(--ink);text-decoration:none}
-.pdfc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -25px rgba(13,31,26,.35)}
-.pdfc h3{font-size:19px;line-height:1.25;margin:4px 0 0}
-.pdft{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--coral);padding:5px 10px;border-radius:999px}
-.pdfh{color:var(--em);font-size:15px}.pdfm{color:var(--mut);font-size:13.5px}
-.pdfd{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--em)}
-.pdfd svg{width:16px;height:16px;transition:transform .4s var(--ease)}.pdfc:hover .pdfd svg{transform:translateY(3px)}
+.pv{position:fixed;inset:0;z-index:96;background:rgba(13,31,26,.82);backdrop-filter:blur(8px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s;-webkit-user-select:none;user-select:none}
+.pv.on{opacity:1;pointer-events:auto}
+.pvh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;color:#fff;background:rgba(13,31,26,.6);border-bottom:1px solid rgba(255,255,255,.12)}
+.pvh b{font-size:16px;margin-right:12px}.pvh span{font-size:13px;opacity:.75}
+.pvx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.pvx:hover{background:rgba(255,255,255,.26)}
+.pvb{flex:1;overflow-y:auto;padding:26px 14px 60px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pvb .pg{position:relative;width:min(860px,100%);aspect-ratio:911/1288;background:#fff;border-radius:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);overflow:hidden;flex:none}
+.pvb .pg img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.pvb .pg:after{content:"";position:absolute;inset:0}
+@media print{.pv{display:none!important}}
 </style>
 </head>
 <body>
@@ -323,7 +326,7 @@ footer a:hover{color:var(--ink)}
 
 <nav class="nav">
   <a href="#top" class="brand">Sarita <em class="gt">Dhayal</em></a>
-  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#pdfs">PDF Notes</a><a class="l" href="#credentials">Credentials</a>
+  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#credentials">Credentials</a>
   <a class="cta-s" href="#contact">Let's talk <span>→</span></a>
 </nav>
 
@@ -417,20 +420,9 @@ footer a:hover{color:var(--ink)}
       <p>Short, exam-focused revision pages on the topics NEET asks again and again, with every technical term in English and Hindi. Pick a topic, then tap a page to read it.</p>
       <div class="ntabs" id="ntabs"></div>
       <ul id="nlist"></ul>
-      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
+      <div class="btns" style="margin-top:0"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><button class="btn btn-g" id="moreNotes">More notes <small id="mnc" style="opacity:.6;font-weight:500"></small></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div>
     </div>
     <div class="gal rv d1" id="gal"></div>
-  </div>
-</section>
-
-<section id="pdfs" style="padding-top:0">
-  <div class="wrap">
-    <div class="rv" style="max-width:760px">
-      <span class="eyebrow">Detailed PDF notes</span>
-      <h2>Full NEET chapter notes, <span class="serif gt">free to download</span></h2>
-      <p>Complete NCERT-based notes for each topic: detailed theory, labelled diagrams, comparison tables, NEET tips, a high-yield checklist, and 16 NEET-pattern practice MCQs with an explained answer key. Every technical term is in English (Hindi).</p>
-    </div>
-    <div class="pdfg"><a class="pdfc rv" href="pdfs/molecular-basis-of-inheritance.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 7 pages</span><h3>Molecular Basis of Inheritance</h3><span class="pdfh">वंशागति का आणविक आधार</span><span class="pdfm">Class 12 · Ch 5 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/principles-of-inheritance.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Principles of Inheritance & Variation</h3><span class="pdfh">वंशागति तथा विविधता</span><span class="pdfm">Class 12 · Ch 4 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/body-fluids-and-circulation.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Body Fluids & Circulation</h3><span class="pdfh">शरीर द्रव तथा परिसंचरण</span><span class="pdfm">Class 11 · Ch 15 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/photosynthesis-in-higher-plants.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 7 pages</span><h3>Photosynthesis in Higher Plants</h3><span class="pdfh">उच्च पादपों में प्रकाश-संश्लेषण</span><span class="pdfm">Class 11 · Ch 11 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a><a class="pdfc rv" href="pdfs/cell-cycle-and-cell-division.pdf" target="_blank" rel="noopener" download><span class="pdft">PDF · 6 pages</span><h3>Cell Cycle & Cell Division</h3><span class="pdfh">कोशिका चक्र और कोशिका विभाजन</span><span class="pdfm">Class 11 · Ch 10 · 16 NEET MCQs + answers</span><span class="pdfd">Download <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></a></div>
   </div>
 </section>
 
@@ -489,6 +481,7 @@ footer a:hover{color:var(--ink)}
 <footer><div class="wrap"><span>© <span id="y">2026</span> Sarita Dhayal · Gandhinagar, India · Working remotely</span><span><a href="#top">Back to top ↑</a></span></div></footer>
 <div class="toast" id="toast">Email copied ✓</div>
 
+<div class="pv" id="pvw" role="dialog" aria-label="Full chapter notes"><div class="pvh"><div><b id="pvt"></b><span id="pvc"></span></div><button class="pvx" aria-label="Close">✕</button></div><div class="pvb" id="pvb"></div></div>
 <div class="lb" id="lb" role="dialog" aria-label="Notes viewer"><img id="lbimg" alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>
 
 <!-- contact widget -->
@@ -573,14 +566,14 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.createElement('button');b.className='card rv'+(i%4?' d'+(i%4):'');b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><div class="qq">${c[1]}</div><span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[2]}</div><p>${c[3]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');fcEl.appendChild(b);io.observe(b)});
 /* notes library */
 const TOPICS=[
- {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3']},
- {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2']},
- {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2']},
- {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2']},
- {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2']}];
-let imgs=[];const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
+ {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'molecular-basis-of-inheritance',fp:7,ft:'Molecular Basis of Inheritance'},
+ {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'principles-of-inheritance',fp:6,ft:'Principles of Inheritance &amp; Variation'},
+ {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'body-fluids-and-circulation',fp:6,ft:'Body Fluids &amp; Circulation'},
+ {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'photosynthesis-in-higher-plants',fp:7,ft:'Photosynthesis in Higher Plants'},
+ {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2'],full:'cell-cycle-and-cell-division',fp:6,ft:'Cell Cycle &amp; Cell Division'}];
+let imgs=[],curT=0;const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
 TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} <small>${t.imgs.length} pages</small>`;b.onclick=()=>pick(i);ntabs.appendChild(b)});
-function pick(i){const t=TOPICS[i];imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+function pick(i){const t=TOPICS[i];curT=i;document.getElementById('mnc').textContent='· full chapter, '+t.fp+' pages';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
 nlist.innerHTML=t.pts.map(x=>`<li>${x}</li>`).join('');gal.classList.toggle('two',imgs.length===2);
 gal.innerHTML=imgs.map((u,j)=>`<button data-i="${j}" aria-label="Open ${t.n} page ${j+1}"><img src="${u}" alt="${t.n} notes, page ${j+1}" width="720" height="900"></button>`).join('');
 gal.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i))}
@@ -591,6 +584,14 @@ pick(0);
 document.getElementById('openNotes').onclick=()=>show(0);
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(cur-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+/* full-chapter viewer (view only) */
+const pvw=document.getElementById('pvw'),pvb=document.getElementById('pvb');
+const openFull=()=>{const t=TOPICS[curT];document.getElementById('pvt').innerHTML=t.ft;document.getElementById('pvc').textContent=t.fp+' pages · view only';
+pvb.innerHTML=Array.from({length:t.fp},(_,k)=>`<div class="pg"><img loading="lazy" src="notes/full/${t.full}-${k+1}.webp" alt="${t.n} full notes, page ${k+1}" draggable="false"></div>`).join('');pvb.scrollTop=0;pvw.classList.add('on');document.body.style.overflow='hidden'};
+const closeFull=()=>{pvw.classList.remove('on');document.body.style.overflow=''};
+document.getElementById('moreNotes').onclick=openFull;pvw.querySelector('.pvx').onclick=closeFull;
+pvw.addEventListener('contextmenu',e=>e.preventDefault());pvw.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape')closeFull();if(pvw.classList.contains('on')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 /* contact widget */
 const fab=document.getElementById('fab'),panel=document.getElementById('panel');
 const setOpen=o=>{panel.classList.toggle('on',o);fab.classList.toggle('open',o);fab.classList.add('seen');if(o)setTimeout(()=>document.getElementById('cn').focus(),350)};
