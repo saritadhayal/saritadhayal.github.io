@@ -580,7 +580,7 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.createElement('button');b.className='card rv'+(i%4?' d'+(i%4):'');b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><div class="qq">${c[1]}</div><span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[2]}</div><p>${c[3]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');fcEl.appendChild(b);io.observe(b)});
 /* notes library */
 const TOPICS=[
- {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'molecular-basis-of-inheritance',fh:'वंशागति का आणविक आधार',fc:'Class 12 · Ch 5',fp:7,ft:'Molecular Basis of Inheritance'},
+ {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'c12-05-molecular-basis-of-inheritance',fh:'वंशागति का आणविक आधार',fc:'Class 12 · Ch 5',fp:7,ft:'Molecular Basis of Inheritance'},
  {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'c12-04-principles-of-inheritance-and-variation',fh:'वंशागति तथा विविधता के सिद्धांत',fc:'Class 12 · Ch 4',fp:6,ft:'Principles of Inheritance &amp; Variation'},
  {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'body-fluids-and-circulation',fh:'शरीर द्रव तथा परिसंचरण',fc:'Class 11 · Ch 15',fp:6,ft:'Body Fluids &amp; Circulation'},
  {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'photosynthesis-in-higher-plants',fh:'उच्च पादपों में प्रकाश-संश्लेषण',fc:'Class 11 · Ch 11',fp:7,ft:'Photosynthesis in Higher Plants'},
@@ -624,7 +624,10 @@ const CHS=[
  {c:12,no:2,t:'Human Reproduction',s:'c12-02-human-reproduction',p:9},
  {c:12,no:3,t:'Reproductive Health',s:'c12-03-reproductive-health',p:8},
  {c:12,no:4,t:'Principles of Inheritance & Variation',s:'c12-04-principles-of-inheritance-and-variation',p:10},
- {c:12,no:5,t:'Molecular Basis of Inheritance',s:'molecular-basis-of-inheritance',p:7}
+ {c:12,no:5,t:'Molecular Basis of Inheritance',s:'c12-05-molecular-basis-of-inheritance',p:12},
+ {c:12,no:6,t:'Evolution',s:'c12-06-evolution',p:9},
+ {c:12,no:7,t:'Human Health and Disease',s:'c12-07-human-health-and-disease',p:11},
+ {c:12,no:8,t:'Microbes in Human Welfare',s:'c12-08-microbes-in-human-welfare',p:9}
 ];
 const pvs=document.getElementById('pvs');
 pvs.innerHTML=[11,12].map(c=>`<optgroup label="Class ${c}">`+CHS.map((x,i)=>x.c===c?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>').join('');
