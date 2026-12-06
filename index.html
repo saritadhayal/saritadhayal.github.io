@@ -640,7 +640,7 @@ const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let c
 const show=i=>{cur=(i+imgs.length)%imgs.length;li.src=imgs[cur];lb.classList.add('on')};
 const qstrip=document.getElementById('qstrip');
 qstrip.innerHTML=QUICK.flatMap((q,qi)=>q.imgs.map((x,k)=>`<button class="qcard" data-q="${qi}" data-k="${k}" aria-label="Open ${q.n} sheet ${k+1}"><img loading="lazy" src="notes/${x}.webp" alt="${q.n} revision sheet ${k+1}"><b>${q.n}</b><span>Sheet ${k+1} of ${q.imgs.length}</span></button>`)).join('');
-qstrip.querySelectorAll('.qcard').forEach(b=>b.onclick=()=>{imgs=QUICK[+b.dataset.q].imgs.map(x=>'notes/'+x+'.webp');show(+b.dataset.k)});
+const ALLQ=QUICK.flatMap(q=>q.imgs.map(x=>'notes/'+x+'.webp'));qstrip.querySelectorAll('.qcard').forEach((b,j)=>b.onclick=()=>{imgs=ALLQ;show(j)});
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(cur-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 /* full-chapter viewer (view only) */
