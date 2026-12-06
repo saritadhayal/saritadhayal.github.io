@@ -581,13 +581,13 @@ const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.cre
 /* notes library */
 const TOPICS=[
  {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'molecular-basis-of-inheritance',fh:'वंशागति का आणविक आधार',fc:'Class 12 · Ch 5',fp:7,ft:'Molecular Basis of Inheritance'},
- {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'principles-of-inheritance',fh:'वंशागति तथा विविधता के सिद्धांत',fc:'Class 12 · Ch 4',fp:6,ft:'Principles of Inheritance &amp; Variation'},
+ {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'c12-04-principles-of-inheritance-and-variation',fh:'वंशागति तथा विविधता के सिद्धांत',fc:'Class 12 · Ch 4',fp:6,ft:'Principles of Inheritance &amp; Variation'},
  {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'body-fluids-and-circulation',fh:'शरीर द्रव तथा परिसंचरण',fc:'Class 11 · Ch 15',fp:6,ft:'Body Fluids &amp; Circulation'},
  {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'photosynthesis-in-higher-plants',fh:'उच्च पादपों में प्रकाश-संश्लेषण',fc:'Class 11 · Ch 11',fp:7,ft:'Photosynthesis in Higher Plants'},
  {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2'],full:'cell-cycle-and-cell-division',fh:'कोशिका चक्र और कोशिका विभाजन',fc:'Class 11 · Ch 10',fp:6,ft:'Cell Cycle &amp; Cell Division'}];
 let imgs=[],curT=0;const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
 TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} <small>${t.imgs.length} pages</small>`;b.onclick=()=>pick(i);ntabs.appendChild(b)});
-function pick(i){const t=TOPICS[i];curT=i;document.getElementById('fnt').textContent='Full notes · '+t.fp+' pages';document.getElementById('fnn').innerHTML=t.ft;document.getElementById('fnh').textContent=t.fh;document.getElementById('fnm').textContent=t.fc+' · 16 NEET MCQs + answers';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+function pick(i){const t=TOPICS[i];curT=i;const _c=(()=>{try{return CHS}catch(e){return []}})().find(x=>x.s===t.full);document.getElementById('fnt').textContent='Full notes · '+(_c?_c.p:t.fp)+' pages';document.getElementById('fnn').innerHTML=t.ft;document.getElementById('fnh').textContent=t.fh;document.getElementById('fnm').textContent=t.fc+' · 16 NEET MCQs + answers';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
 nlist.innerHTML=t.pts.map(x=>`<li>${x}</li>`).join('');gal.classList.toggle('two',imgs.length===2);
 gal.innerHTML=imgs.map((u,j)=>`<button data-i="${j}" aria-label="Open ${t.n} page ${j+1}"><img src="${u}" alt="${t.n} notes, page ${j+1}" width="720" height="900"></button>`).join('');
 gal.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i))}
@@ -620,7 +620,10 @@ const CHS=[
  {c:11,no:17,t:'Locomotion and Movement',s:'c11-17-locomotion-and-movement',p:9},
  {c:11,no:18,t:'Neural Control and Coordination',s:'c11-18-neural-control-and-coordination',p:8},
  {c:11,no:19,t:'Chemical Coordination and Integration',s:'c11-19-chemical-coordination-and-integration',p:10},
- {c:12,no:4,t:'Principles of Inheritance & Variation',s:'principles-of-inheritance',p:6},
+ {c:12,no:1,t:'Sexual Reproduction in Flowering Plants',s:'c12-01-sexual-reproduction-in-flowering-plants',p:10},
+ {c:12,no:2,t:'Human Reproduction',s:'c12-02-human-reproduction',p:9},
+ {c:12,no:3,t:'Reproductive Health',s:'c12-03-reproductive-health',p:8},
+ {c:12,no:4,t:'Principles of Inheritance & Variation',s:'c12-04-principles-of-inheritance-and-variation',p:10},
  {c:12,no:5,t:'Molecular Basis of Inheritance',s:'molecular-basis-of-inheritance',p:7}
 ];
 const pvs=document.getElementById('pvs');
