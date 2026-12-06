@@ -328,6 +328,9 @@ footer a:hover{color:var(--ink)}
 .nrow{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
 .nrow .fnc{margin:0;max-width:320px}
 .nbtn{display:flex;gap:12px;flex-wrap:wrap}
+.pvl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+#pvs{font:inherit;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;max-width:min(420px,70vw);cursor:pointer}
+#pvs option,#pvs optgroup{color:#0d1f1a;background:#fff}
 </style>
 </head>
 <body>
@@ -433,7 +436,7 @@ footer a:hover{color:var(--ink)}
       
     </div>
     <div class="gal rv d1" id="gal"></div>
-    <div class="nrow rv"><button class="fnc" id="moreNotes" aria-label="Read the full chapter notes"><span class="fnt" id="fnt"></span><b id="fnn"></b><span class="fnh" id="fnh"></span><span class="fnm" id="fnm"></span><span class="btn btn-p fno">Read full notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button><div class="nbtn"><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div></div>
+    <div class="nrow rv"><button class="fnc" id="moreNotes" aria-label="Read the full chapter notes"><span class="fnt" id="fnt"></span><b id="fnn"></b><span class="fnh" id="fnh"></span><span class="fnm" id="fnm"></span><span class="btn btn-p fno">Read full notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button><div class="nbtn"><button class="btn btn-g" id="allNotes">All chapter notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div></div>
   </div>
 </section>
 
@@ -492,7 +495,7 @@ footer a:hover{color:var(--ink)}
 <footer><div class="wrap"><span>© <span id="y">2026</span> Sarita Dhayal · Gandhinagar, India · Working remotely</span><span><a href="#top">Back to top ↑</a></span></div></footer>
 <div class="toast" id="toast">Email copied ✓</div>
 
-<div class="pv" id="pvw" role="dialog" aria-label="Full chapter notes"><div class="pvh"><div><b id="pvt"></b><span id="pvc"></span></div><button class="pvx" aria-label="Close">✕</button></div><div class="pvb" id="pvb"></div></div>
+<div class="pv" id="pvw" role="dialog" aria-label="Full chapter notes"><div class="pvh"><div class="pvl"><select id="pvs" aria-label="Choose chapter"></select><span id="pvc"></span></div><button class="pvx" aria-label="Close">✕</button></div><div class="pvb" id="pvb"></div></div>
 <div class="lb" id="lb" role="dialog" aria-label="Notes viewer"><img id="lbimg" alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>
 
 <!-- contact widget -->
@@ -597,10 +600,24 @@ lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 /* full-chapter viewer (view only) */
 const pvw=document.getElementById('pvw'),pvb=document.getElementById('pvb');
-const openFull=()=>{const t=TOPICS[curT];document.getElementById('pvt').innerHTML=t.ft;document.getElementById('pvc').textContent=t.fp+' pages · view only';
-pvb.innerHTML=Array.from({length:t.fp},(_,k)=>`<div class="pg"><img loading="lazy" src="notes/full/${t.full}-${k+1}.webp" alt="${t.n} full notes, page ${k+1}" draggable="false"></div>`).join('');pvb.scrollTop=0;pvw.classList.add('on');document.body.style.overflow='hidden'};
+const CHS=[
+ {c:11,no:1,t:'The Living World',s:'c11-01-the-living-world',p:6},
+ {c:11,no:2,t:'Biological Classification',s:'c11-02-biological-classification',p:10},
+ {c:11,no:3,t:'Plant Kingdom',s:'c11-03-plant-kingdom',p:9},
+ {c:11,no:4,t:'Animal Kingdom',s:'c11-04-animal-kingdom',p:11},
+ {c:11,no:10,t:'Cell Cycle & Cell Division',s:'cell-cycle-and-cell-division',p:6},
+ {c:11,no:11,t:'Photosynthesis in Higher Plants',s:'photosynthesis-in-higher-plants',p:7},
+ {c:11,no:15,t:'Body Fluids & Circulation',s:'body-fluids-and-circulation',p:6},
+ {c:12,no:4,t:'Principles of Inheritance & Variation',s:'principles-of-inheritance',p:6},
+ {c:12,no:5,t:'Molecular Basis of Inheritance',s:'molecular-basis-of-inheritance',p:7}];
+const pvs=document.getElementById('pvs');
+pvs.innerHTML=[11,12].map(c=>`<optgroup label="Class ${c}">`+CHS.map((x,i)=>x.c===c?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>').join('');
+const showCh=i=>{const x=CHS[i];pvs.value=i;document.getElementById('pvc').textContent=x.p+' pages · view only';
+pvb.innerHTML=Array.from({length:x.p},(_,k)=>`<div class="pg"><img loading="lazy" src="notes/full/${x.s}-${k+1}.webp" alt="${x.t} notes, page ${k+1}" draggable="false"></div>`).join('');pvb.scrollTop=0};
+pvs.onchange=()=>showCh(+pvs.value);
+const openFull=i=>{showCh(i);pvw.classList.add('on');document.body.style.overflow='hidden'};
 const closeFull=()=>{pvw.classList.remove('on');document.body.style.overflow=''};
-document.getElementById('moreNotes').onclick=openFull;pvw.querySelector('.pvx').onclick=closeFull;
+document.getElementById('moreNotes').onclick=()=>openFull(CHS.findIndex(x=>x.s===TOPICS[curT].full));document.getElementById('allNotes').onclick=()=>openFull(0);pvw.querySelector('.pvx').onclick=closeFull;
 pvw.addEventListener('contextmenu',e=>e.preventDefault());pvw.addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.key==='Escape')closeFull();if(pvw.classList.contains('on')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 /* contact widget */
