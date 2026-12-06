@@ -331,6 +331,49 @@ footer a:hover{color:var(--ink)}
 .pvl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
 #pvs{font:inherit;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;max-width:min(420px,70vw);cursor:pointer}
 #pvs option,#pvs optgroup{color:#0d1f1a;background:#fff}
+.nhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.nhead p{max-width:640px}
+.nstats{display:flex;gap:12px;flex-wrap:wrap}
+.nstats div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 20px;min-width:112px;box-shadow:var(--sh)}
+.nstats b{display:block;font-family:"Instrument Serif",serif;font-size:32px;line-height:1.1;color:var(--em)}
+.nstats span{font-size:13px;color:var(--mut)}
+.nbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.nbar .ntabs{margin:0}
+.nsearch{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:11px 18px;flex:0 1 400px;color:var(--mut);transition:border-color .3s,box-shadow .3s}
+.nsearch:focus-within{border-color:var(--em);box-shadow:0 0 0 4px rgba(15,157,110,.12)}
+.nsearch svg{width:18px;height:18px;flex:none}
+.nsearch input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
+.ncard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);transition:transform .45s var(--ease),box-shadow .45s}
+.ncard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -24px rgba(13,31,26,.35)}
+.ncard:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.nth{display:block;aspect-ratio:400/256;background:#fbf7ec;overflow:hidden;border-bottom:1px solid var(--line)}
+.nth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.ncard:hover .nth img{transform:scale(1.05)}
+.nmeta{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+.nch{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.nmeta b{font-size:16.5px;line-height:1.3}
+.nhi{color:var(--em);font-size:14px}
+.npg{color:var(--mut);font-size:12.5px;margin-top:auto;padding-top:4px}
+.nmore{text-align:center;margin-top:28px}
+.nempty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px 0}
+.qrev{margin-top:60px}
+.qhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.qhead h3{font-size:24px;margin:0}.qhead span{color:var(--mut);font-size:14.5px}
+.qstrip{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+.qcard{flex:0 0 168px;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:var(--ink)}
+.qcard img{width:168px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:var(--sh);display:block;transition:transform .45s var(--ease)}
+.qcard:hover img{transform:translateY(-4px) rotate(-1deg)}
+.qcard b{display:block;margin-top:9px;font-size:15px}.qcard span{font-size:12.5px;color:var(--mut)}
+@media(max-width:640px){.nfil{width:100%}.nfil .ntabs,.nlang{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.nfil .ntabs button,.nlang button{flex:none}.nsearch{flex:1 1 100%}.ngrid{grid-template-columns:repeat(2,1fr);gap:12px}.nmeta{padding:10px 12px 12px}.nmeta b{font-size:14.5px}.nhi{font-size:13px}.nstats div{min-width:0;padding:10px 14px}.nstats b{font-size:26px}}
+.nfil{display:flex;flex-direction:column;gap:12px}
+.ntabs button.soon,.nlang button.soon{opacity:.45;cursor:default;border-style:dashed}
+.ntabs button.soon:hover{transform:none;border-color:var(--line2)}
+.ntabs em,.nlang em{font-style:normal;font-size:11px;font-weight:600;color:var(--coral);margin-left:2px}
+.nlang{display:inline-flex;flex-wrap:wrap;gap:4px;background:rgba(13,31,26,.05);border-radius:999px;padding:4px;align-self:flex-start}
+.nlang button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--tx);cursor:pointer}
+.nlang button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(13,31,26,.12)}
+.nbar{align-items:flex-start}
 </style>
 </head>
 <body>
@@ -426,17 +469,25 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <section id="notes">
-  <div class="wrap notes">
-    <div class="ntext rv">
-      <span class="eyebrow">Free NEET notes</span>
-      <h2>Hand-written notes, <span class="serif gt">English + Hindi</span></h2>
-      <p>Short, exam-focused revision pages on the topics NEET asks again and again, with every technical term in English and Hindi. Pick a topic, then tap a page to read it.</p>
-      <div class="ntabs" id="ntabs"></div>
-      <ul id="nlist"></ul>
-      
+  <div class="wrap">
+    <div class="nhead rv">
+      <div>
+        <span class="eyebrow">Free NEET notes</span>
+        <h2>Chapter-wise Biology notes, <span class="serif gt">English + Hindi</span></h2>
+        <p>Chapter-wise notes written in my hand-written notebook style: detailed theory, labelled diagrams, NEET tips and practice MCQs with answers. Every technical term is in English (Hindi).</p>
+      </div>
+      <div class="nstats"><div><b id="nsCh">32</b><span>chapters</span></div><div><b id="nsPg">296</b><span>pages</span></div><div><b id="nsLv">2</b><span>levels · more coming</span></div></div>
     </div>
-    <div class="gal rv d1" id="gal"></div>
-    <div class="nrow rv"><button class="fnc" id="moreNotes" aria-label="Read the full chapter notes"><span class="fnt" id="fnt"></span><b id="fnn"></b><span class="fnh" id="fnh"></span><span class="fnm" id="fnm"></span><span class="btn btn-p fno">Read full notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button><div class="nbtn"><button class="btn btn-g" id="allNotes">All chapter notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><button class="btn btn-p" id="openNotes">Open the notes <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">More on LinkedIn</a></div></div>
+    <div class="nbar rv">
+      <div class="nfil"><div class="ntabs" id="nclass" role="tablist"></div><div class="nlang" id="nlang" role="radiogroup" aria-label="Language"></div></div>
+      <label class="nsearch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="nq" type="search" placeholder="Search a chapter… e.g. heart, DNA, कोशिका" aria-label="Search chapters"></label>
+    </div>
+    <div class="ngrid" id="ngrid"></div>
+    <div class="nmore"><button class="btn btn-g" id="nmoreBtn">Show all chapters</button></div>
+    <div class="qrev rv">
+      <div class="qhead"><h3>Quick revision sheets</h3><span>One-page hand-written summaries of the most-asked topics. Tap a sheet to read.</span></div>
+      <div class="qstrip" id="qstrip"></div>
+    </div>
   </div>
 </section>
 
@@ -579,69 +630,81 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 ['Molecular basis','Who proposed the lac operon model?','Jacob & Monod','An inducible operon in E. coli, switched on by lactose.']];
 const fcEl=document.getElementById('fc');FC.forEach((c,i)=>{const b=document.createElement('button');b.className='card rv'+(i%4?' d'+(i%4):'');b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><div class="qq">${c[1]}</div><span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[2]}</div><p>${c[3]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');fcEl.appendChild(b);io.observe(b)});
 /* notes library */
-const TOPICS=[
- {n:'DNA',pts:["DNA structure, Chargaff's rule & key measurements","Replication: semi-conservative, Okazaki fragments","The genetic code: codons, start & stop"],imgs:['dna-1','dna-2','dna-3'],full:'c12-05-molecular-basis-of-inheritance',fh:'वंशागति का आणविक आधार',fc:'Class 12 · Ch 5',fp:7,ft:'Molecular Basis of Inheritance'},
- {n:"Mendel's genetics",pts:['Monohybrid cross with a Punnett square (3 : 1)','Dihybrid cross (9 : 3 : 3 : 1) & test crosses','Incomplete dominance & co-dominance (ABO)'],imgs:['mendel-1','mendel-2'],full:'c12-04-principles-of-inheritance-and-variation',fh:'वंशागति तथा विविधता के सिद्धांत',fc:'Class 12 · Ch 4',fp:6,ft:'Principles of Inheritance &amp; Variation'},
- {n:'Human heart',pts:['Four chambers, valves & the SA node','Cardiac cycle (0.8 s) & cardiac output','ECG waves: P, QRS and T explained'],imgs:['heart-1','heart-2'],full:'c11-15-body-fluids-and-circulation',fh:'शरीर द्रव तथा परिसंचरण',fc:'Class 11 · Ch 15',fp:6,ft:'Body Fluids &amp; Circulation'},
- {n:'Photosynthesis',pts:['Light reaction, PS I / PS II & the Z-scheme','Photolysis of water and where O₂ comes from','Calvin cycle, C₃ vs C₄ plants'],imgs:['photo-1','photo-2'],full:'c11-11-photosynthesis-in-higher-plants',fh:'उच्च पादपों में प्रकाश-संश्लेषण',fc:'Class 11 · Ch 11',fp:7,ft:'Photosynthesis in Higher Plants'},
- {n:'Cell division',pts:['Mitosis: the four phases (PMAT)','Meiosis: 2n → n, four haploid cells','Prophase I sub-stages & crossing over'],imgs:['cell-1','cell-2'],full:'c11-10-cell-cycle-and-cell-division',fh:'कोशिका चक्र और कोशिका विभाजन',fc:'Class 11 · Ch 10',fp:6,ft:'Cell Cycle &amp; Cell Division'}];
-let imgs=[],curT=0;const gal=document.getElementById('gal'),ntabs=document.getElementById('ntabs'),nlist=document.getElementById('nlist');
-TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} <small>${t.imgs.length} pages</small>`;b.onclick=()=>pick(i);ntabs.appendChild(b)});
-function pick(i){const t=TOPICS[i];curT=i;const _c=(()=>{try{return CHS}catch(e){return []}})().find(x=>x.s===t.full);document.getElementById('fnt').textContent='Full notes · '+(_c?_c.p:t.fp)+' pages';document.getElementById('fnn').innerHTML=t.ft;document.getElementById('fnh').textContent=t.fh;document.getElementById('fnm').textContent=t.fc+' · 16 NEET MCQs + answers';imgs=t.imgs.map(x=>'notes/'+x+'.webp');[...ntabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
-nlist.innerHTML=t.pts.map(x=>`<li>${x}</li>`).join('');gal.classList.toggle('two',imgs.length===2);
-gal.innerHTML=imgs.map((u,j)=>`<button data-i="${j}" aria-label="Open ${t.n} page ${j+1}"><img src="${u}" alt="${t.n} notes, page ${j+1}" width="720" height="900"></button>`).join('');
-gal.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i))}
+const KW={'c11-01':'taxonomy binomial nomenclature species genus','c11-02':'monera protista fungi virus viroid lichen bacteria five kingdom whittaker','c11-03':'algae bryophyte pteridophyte gymnosperm angiosperm moss fern','c11-04':'porifera cnidaria annelida arthropoda mollusca chordata coelom fish bird mammal','c11-05':'root stem leaf flower fruit seed inflorescence placentation solanaceae','c11-06':'tissue xylem phloem meristem stomata','c11-07':'epithelium connective muscle tissue frog','c11-08':'organelle mitochondria nucleus ribosome membrane golgi','c11-09':'protein enzyme amino acid lipid carbohydrate nucleic','c11-10':'mitosis meiosis cell cycle','c11-11':'chloroplast calvin c4 light reaction','c11-12':'glycolysis krebs etc atp fermentation','c11-13':'auxin gibberellin cytokinin ethylene aba hormone','c11-14':'lungs respiration breathing alveoli','c11-15':'heart blood ecg cardiac circulation','c11-16':'kidney nephron urine excretion','c11-17':'muscle bone skeleton joint sarcomere','c11-18':'neuron brain nerve impulse synapse','c11-19':'hormone endocrine pituitary thyroid insulin gland','c12-01':'pollen pollination embryo sac double fertilisation','c12-02':'sperm ovum menstrual pregnancy fertilisation testis ovary','c12-03':'contraception std ivf mtp','c12-04':'mendel genetics punnett dihybrid sex determination','c12-05':'dna rna replication transcription translation genetic code operon','c12-06':'darwin evolution origin of life hardy weinberg','c12-07':'disease malaria immunity aids cancer drugs','c12-08':'microbes curd antibiotics biogas sewage biofertiliser','c12-09':'recombinant dna pcr restriction enzyme vector cloning','c12-10':'bt cotton insulin gene therapy transgenic','c12-11':'population growth predation competition mutualism','c12-12':'ecosystem food chain pyramid productivity decomposition','c12-13':'biodiversity conservation hotspot extinction'};
+const QUICK=[
+ {n:'DNA',imgs:['dna-1','dna-2','dna-3']},{n:"Mendel's genetics",imgs:['mendel-1','mendel-2']},
+ {n:'Human heart',imgs:['heart-1','heart-2']},{n:'Photosynthesis',imgs:['photo-1','photo-2']},{n:'Cell division',imgs:['cell-1','cell-2']}];
+let imgs=[];
 /* lightbox */
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
 const show=i=>{cur=(i+imgs.length)%imgs.length;li.src=imgs[cur];lb.classList.add('on')};
-pick(0);
-document.getElementById('openNotes').onclick=()=>show(0);
+const qstrip=document.getElementById('qstrip');
+qstrip.innerHTML=QUICK.flatMap((q,qi)=>q.imgs.map((x,k)=>`<button class="qcard" data-q="${qi}" data-k="${k}" aria-label="Open ${q.n} sheet ${k+1}"><img loading="lazy" src="notes/${x}.webp" alt="${q.n} revision sheet ${k+1}"><b>${q.n}</b><span>Sheet ${k+1} of ${q.imgs.length}</span></button>`)).join('');
+qstrip.querySelectorAll('.qcard').forEach(b=>b.onclick=()=>{imgs=QUICK[+b.dataset.q].imgs.map(x=>'notes/'+x+'.webp');show(+b.dataset.k)});
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(cur-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 /* full-chapter viewer (view only) */
 const pvw=document.getElementById('pvw'),pvb=document.getElementById('pvb');
 const CHS=[
- {c:11,no:1,t:'The Living World',s:'c11-01-the-living-world',p:6},
- {c:11,no:2,t:'Biological Classification',s:'c11-02-biological-classification',p:10},
- {c:11,no:3,t:'Plant Kingdom',s:'c11-03-plant-kingdom',p:9},
- {c:11,no:4,t:'Animal Kingdom',s:'c11-04-animal-kingdom',p:11},
- {c:11,no:5,t:'Morphology of Flowering Plants',s:'c11-05-morphology-of-flowering-plants',p:10},
- {c:11,no:6,t:'Anatomy of Flowering Plants',s:'c11-06-anatomy-of-flowering-plants',p:7},
- {c:11,no:7,t:'Structural Organisation in Animals',s:'c11-07-structural-organisation-in-animals',p:9},
- {c:11,no:8,t:'Cell: The Unit of Life',s:'c11-08-cell-the-unit-of-life',p:10},
- {c:11,no:9,t:'Biomolecules',s:'c11-09-biomolecules',p:10},
- {c:11,no:10,t:'Cell Cycle & Cell Division',s:'c11-10-cell-cycle-and-cell-division',p:10},
- {c:11,no:11,t:'Photosynthesis in Higher Plants',s:'c11-11-photosynthesis-in-higher-plants',p:10},
- {c:11,no:12,t:'Respiration in Plants',s:'c11-12-respiration-in-plants',p:8},
- {c:11,no:13,t:'Plant Growth and Development',s:'c11-13-plant-growth-and-development',p:10},
- {c:11,no:14,t:'Breathing and Exchange of Gases',s:'c11-14-breathing-and-exchange-of-gases',p:9},
- {c:11,no:15,t:'Body Fluids & Circulation',s:'c11-15-body-fluids-and-circulation',p:10},
- {c:11,no:16,t:'Excretory Products and their Elimination',s:'c11-16-excretory-products-and-their-elimination',p:10},
- {c:11,no:17,t:'Locomotion and Movement',s:'c11-17-locomotion-and-movement',p:9},
- {c:11,no:18,t:'Neural Control and Coordination',s:'c11-18-neural-control-and-coordination',p:8},
- {c:11,no:19,t:'Chemical Coordination and Integration',s:'c11-19-chemical-coordination-and-integration',p:10},
- {c:12,no:1,t:'Sexual Reproduction in Flowering Plants',s:'c12-01-sexual-reproduction-in-flowering-plants',p:10},
- {c:12,no:2,t:'Human Reproduction',s:'c12-02-human-reproduction',p:9},
- {c:12,no:3,t:'Reproductive Health',s:'c12-03-reproductive-health',p:8},
- {c:12,no:4,t:'Principles of Inheritance & Variation',s:'c12-04-principles-of-inheritance-and-variation',p:10},
- {c:12,no:5,t:'Molecular Basis of Inheritance',s:'c12-05-molecular-basis-of-inheritance',p:12},
- {c:12,no:6,t:'Evolution',s:'c12-06-evolution',p:9},
- {c:12,no:7,t:'Human Health and Disease',s:'c12-07-human-health-and-disease',p:11},
- {c:12,no:8,t:'Microbes in Human Welfare',s:'c12-08-microbes-in-human-welfare',p:9},
- {c:12,no:9,t:'Biotechnology: Principles and Processes',s:'c12-09-biotechnology-principles-and-processes',p:8},
- {c:12,no:10,t:'Biotechnology and its Applications',s:'c12-10-biotechnology-and-its-applications',p:8},
- {c:12,no:11,t:'Organisms and Populations',s:'c12-11-organisms-and-populations',p:9},
- {c:12,no:12,t:'Ecosystem',s:'c12-12-ecosystem',p:8},
- {c:12,no:13,t:'Biodiversity and Conservation',s:'c12-13-biodiversity-and-conservation',p:9}
+ {lv:'11',g:'bi',no:1,t:'The Living World',h:'जीव जगत',s:'c11-01-the-living-world',p:6},
+ {lv:'11',g:'bi',no:2,t:'Biological Classification',h:'जीव जगत का वर्गीकरण',s:'c11-02-biological-classification',p:10},
+ {lv:'11',g:'bi',no:3,t:'Plant Kingdom',h:'वनस्पति जगत',s:'c11-03-plant-kingdom',p:9},
+ {lv:'11',g:'bi',no:4,t:'Animal Kingdom',h:'प्राणि जगत',s:'c11-04-animal-kingdom',p:11},
+ {lv:'11',g:'bi',no:5,t:'Morphology of Flowering Plants',h:'पुष्पी पादपों की आकारिकी',s:'c11-05-morphology-of-flowering-plants',p:10},
+ {lv:'11',g:'bi',no:6,t:'Anatomy of Flowering Plants',h:'पुष्पी पादपों का शारीर',s:'c11-06-anatomy-of-flowering-plants',p:7},
+ {lv:'11',g:'bi',no:7,t:'Structural Organisation in Animals',h:'प्राणियों में संरचनात्मक संगठन',s:'c11-07-structural-organisation-in-animals',p:9},
+ {lv:'11',g:'bi',no:8,t:'Cell: The Unit of Life',h:'कोशिका: जीवन की इकाई',s:'c11-08-cell-the-unit-of-life',p:10},
+ {lv:'11',g:'bi',no:9,t:'Biomolecules',h:'जैव अणु',s:'c11-09-biomolecules',p:10},
+ {lv:'11',g:'bi',no:10,t:'Cell Cycle & Cell Division',h:'कोशिका चक्र और कोशिका विभाजन',s:'c11-10-cell-cycle-and-cell-division',p:10},
+ {lv:'11',g:'bi',no:11,t:'Photosynthesis in Higher Plants',h:'उच्च पादपों में प्रकाश-संश्लेषण',s:'c11-11-photosynthesis-in-higher-plants',p:10},
+ {lv:'11',g:'bi',no:12,t:'Respiration in Plants',h:'पादपों में श्वसन',s:'c11-12-respiration-in-plants',p:8},
+ {lv:'11',g:'bi',no:13,t:'Plant Growth and Development',h:'पादप वृद्धि एवं परिवर्धन',s:'c11-13-plant-growth-and-development',p:10},
+ {lv:'11',g:'bi',no:14,t:'Breathing and Exchange of Gases',h:'श्वसन और गैसों का विनिमय',s:'c11-14-breathing-and-exchange-of-gases',p:9},
+ {lv:'11',g:'bi',no:15,t:'Body Fluids & Circulation',h:'शरीर द्रव तथा परिसंचरण',s:'c11-15-body-fluids-and-circulation',p:10},
+ {lv:'11',g:'bi',no:16,t:'Excretory Products and their Elimination',h:'उत्सर्जी उत्पाद एवं उनका निष्कासन',s:'c11-16-excretory-products-and-their-elimination',p:10},
+ {lv:'11',g:'bi',no:17,t:'Locomotion and Movement',h:'गमन एवं संचलन',s:'c11-17-locomotion-and-movement',p:9},
+ {lv:'11',g:'bi',no:18,t:'Neural Control and Coordination',h:'तंत्रिकीय नियंत्रण एवं समन्वय',s:'c11-18-neural-control-and-coordination',p:8},
+ {lv:'11',g:'bi',no:19,t:'Chemical Coordination and Integration',h:'रासायनिक समन्वय तथा एकीकरण',s:'c11-19-chemical-coordination-and-integration',p:10},
+ {lv:'12',g:'bi',no:1,t:'Sexual Reproduction in Flowering Plants',h:'पुष्पी पादपों में लैंगिक प्रजनन',s:'c12-01-sexual-reproduction-in-flowering-plants',p:10},
+ {lv:'12',g:'bi',no:2,t:'Human Reproduction',h:'मानव जनन',s:'c12-02-human-reproduction',p:9},
+ {lv:'12',g:'bi',no:3,t:'Reproductive Health',h:'जनन स्वास्थ्य',s:'c12-03-reproductive-health',p:8},
+ {lv:'12',g:'bi',no:4,t:'Principles of Inheritance & Variation',h:'वंशागति तथा विविधता के सिद्धांत',s:'c12-04-principles-of-inheritance-and-variation',p:10},
+ {lv:'12',g:'bi',no:5,t:'Molecular Basis of Inheritance',h:'वंशागति का आणविक आधार',s:'c12-05-molecular-basis-of-inheritance',p:12},
+ {lv:'12',g:'bi',no:6,t:'Evolution',h:'विकास',s:'c12-06-evolution',p:9},
+ {lv:'12',g:'bi',no:7,t:'Human Health and Disease',h:'मानव स्वास्थ्य तथा रोग',s:'c12-07-human-health-and-disease',p:11},
+ {lv:'12',g:'bi',no:8,t:'Microbes in Human Welfare',h:'मानव कल्याण में सूक्ष्मजीव',s:'c12-08-microbes-in-human-welfare',p:9},
+ {lv:'12',g:'bi',no:9,t:'Biotechnology: Principles and Processes',h:'जैव प्रौद्योगिकी: सिद्धांत व प्रक्रम',s:'c12-09-biotechnology-principles-and-processes',p:8},
+ {lv:'12',g:'bi',no:10,t:'Biotechnology and its Applications',h:'जैव प्रौद्योगिकी एवं उसके उपयोग',s:'c12-10-biotechnology-and-its-applications',p:8},
+ {lv:'12',g:'bi',no:11,t:'Organisms and Populations',h:'जीव और समष्टियाँ',s:'c12-11-organisms-and-populations',p:9},
+ {lv:'12',g:'bi',no:12,t:'Ecosystem',h:'पारितंत्र',s:'c12-12-ecosystem',p:8},
+ {lv:'12',g:'bi',no:13,t:'Biodiversity and Conservation',h:'जैव विविधता एवं संरक्षण',s:'c12-13-biodiversity-and-conservation',p:9}
 ];
 const pvs=document.getElementById('pvs');
-pvs.innerHTML=[11,12].map(c=>`<optgroup label="Class ${c}">`+CHS.map((x,i)=>x.c===c?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>').join('');
+const LVN={'6':'Class 6','7':'Class 7','8':'Class 8','9':'Class 9','10':'Class 10','11':'Class 11','12':'Class 12','bsc':'B.Sc.','msc':'M.Sc.'},GN={bi:'English + हिंदी',hi:'हिंदी माध्यम',en:'English'};
+const grpKey=x=>x.lv+'|'+x.g;const grps=[...new Set(CHS.map(grpKey))];
+pvs.innerHTML=grps.map(k=>{const [lv,g]=k.split('|');return `<optgroup label="${LVN[lv]}${g==='bi'?'':' · '+GN[g]}">`+CHS.map((x,i)=>grpKey(x)===k?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>'}).join('');
 const showCh=i=>{const x=CHS[i];pvs.value=i;document.getElementById('pvc').textContent=x.p+' pages · view only';
 pvb.innerHTML=Array.from({length:x.p},(_,k)=>`<div class="pg"><img loading="lazy" src="notes/full/${x.s}-${k+1}.webp" alt="${x.t} notes, page ${k+1}" draggable="false"></div>`).join('');pvb.scrollTop=0};
 pvs.onchange=()=>showCh(+pvs.value);
 const openFull=i=>{showCh(i);pvw.classList.add('on');document.body.style.overflow='hidden'};
 const closeFull=()=>{pvw.classList.remove('on');document.body.style.overflow=''};
-document.getElementById('moreNotes').onclick=()=>openFull(CHS.findIndex(x=>x.s===TOPICS[curT].full));document.getElementById('allNotes').onclick=()=>openFull(0);pvw.querySelector('.pvx').onclick=closeFull;
+/* notes library */
+const ngrid=document.getElementById('ngrid'),nq=document.getElementById('nq'),nmore=document.getElementById('nmoreBtn'),nclass=document.getElementById('nclass'),nlang=document.getElementById('nlang');
+let ncls='all',nall=false,ng=CHS.some(x=>x.g==='bi')?'bi':(CHS[0]||{}).g;
+document.getElementById('nsCh').textContent=CHS.length;document.getElementById('nsPg').textContent=CHS.reduce((a,x)=>a+x.p,0);document.getElementById('nsLv').textContent=new Set(CHS.map(x=>x.lv)).size;
+const has=(lv,g)=>CHS.some(x=>(lv==='all'||x.lv===lv)&&(!g||x.g===g));
+const drawTabs=()=>{const _lv=Object.keys(LVN);nclass.innerHTML=['all',..._lv.filter(k=>has(k)),..._lv.filter(k=>!has(k))].map(k=>{const n=CHS.filter(x=>(k==='all'||x.lv===k)&&x.g===ng).length,ok=has(k);return `<button data-c="${k}" class="${k===ncls?'on':''}${ok?'':' soon'}" ${ok?'':'disabled'}>${k==='all'?'All':LVN[k]}${ok?` <small>${n}</small>`:' <em>soon</em>'}</button>`}).join('');
+nclass.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{ncls=b.dataset.c;nall=false;drawTabs();renderLib()});
+nlang.innerHTML=Object.keys(GN).map(g=>{const ok=has('all',g);return `<button data-g="${g}" class="${g===ng?'on':''}${ok?'':' soon'}" ${ok?'':'disabled'} role="radio" aria-checked="${g===ng}">${GN[g]}${ok?'':' <em>soon</em>'}</button>`}).join('');
+nlang.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{ng=b.dataset.g;nall=false;drawTabs();renderLib()})};
+const renderLib=()=>{const q=nq.value.trim().toLowerCase();
+const list=CHS.map((x,i)=>Object.assign({i},x)).filter(x=>x.g===ng&&(ncls==='all'||x.lv===ncls)&&(!q||(x.t+' '+x.h+' chapter '+x.no+' '+LVN[x.lv]+' '+(KW[x.s.slice(0,6)]||'')).toLowerCase().includes(q)));
+const cols=Math.max(1,getComputedStyle(ngrid).gridTemplateColumns.split(' ').length),first=cols*2;const lim=(nall||q)?list.length:first;
+ngrid.innerHTML=list.slice(0,lim).map(x=>`<button class="ncard" data-i="${x.i}"><span class="nth"><img loading="lazy" src="notes/thumbs/${x.s}.webp" alt="" width="400" height="256"></span><span class="nmeta"><span class="nch">${LVN[x.lv]} · Chapter ${x.no}</span><b>${x.t}</b><span class="nhi">${x.h}</span><span class="npg">${x.p} pages · diagrams · MCQs</span></span></button>`).join('')||'<p class="nempty">No chapter found. Try another word.</p>';
+ngrid.querySelectorAll('.ncard').forEach(b=>b.onclick=()=>openFull(+b.dataset.i));
+nmore.style.display=(!q&&list.length>first)?'':'none';nmore.textContent=nall?'Show fewer':'Show all '+list.length+' chapters'};
+nq.oninput=renderLib;let _rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-_rw)>80){_rw=innerWidth;renderLib()}});nmore.onclick=()=>{nall=!nall;renderLib();if(!nall)document.getElementById('notes').scrollIntoView({behavior:'smooth'})};drawTabs();renderLib();
+pvw.querySelector('.pvx').onclick=closeFull;
 pvw.addEventListener('contextmenu',e=>e.preventDefault());pvw.addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.key==='Escape')closeFull();if(pvw.classList.contains('on')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 /* contact widget */
