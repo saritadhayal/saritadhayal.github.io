@@ -627,7 +627,11 @@ const CHS=[
  {c:12,no:5,t:'Molecular Basis of Inheritance',s:'c12-05-molecular-basis-of-inheritance',p:12},
  {c:12,no:6,t:'Evolution',s:'c12-06-evolution',p:9},
  {c:12,no:7,t:'Human Health and Disease',s:'c12-07-human-health-and-disease',p:11},
- {c:12,no:8,t:'Microbes in Human Welfare',s:'c12-08-microbes-in-human-welfare',p:9}
+ {c:12,no:8,t:'Microbes in Human Welfare',s:'c12-08-microbes-in-human-welfare',p:9},
+ {c:12,no:9,t:'Biotechnology: Principles and Processes',s:'c12-09-biotechnology-principles-and-processes',p:8},
+ {c:12,no:10,t:'Biotechnology and its Applications',s:'c12-10-biotechnology-and-its-applications',p:8},
+ {c:12,no:11,t:'Organisms and Populations',s:'c12-11-organisms-and-populations',p:9},
+ {c:12,no:12,t:'Ecosystem',s:'c12-12-ecosystem',p:8}
 ];
 const pvs=document.getElementById('pvs');
 pvs.innerHTML=[11,12].map(c=>`<optgroup label="Class ${c}">`+CHS.map((x,i)=>x.c===c?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>').join('');
