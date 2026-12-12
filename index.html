@@ -744,7 +744,7 @@ const ngrid=document.getElementById('ngrid'),nq=document.getElementById('nq'),nm
 let ncls='all',nall=false,ng=CHS.some(x=>x.g==='bi')?'bi':(CHS[0]||{}).g;
 document.getElementById('nsCh').textContent=CHS.length;document.getElementById('nsPg').textContent=CHS.reduce((a,x)=>a+x.p,0);document.getElementById('nsLv').textContent=new Set(CHS.map(x=>x.lv)).size;
 const has=(lv,g)=>CHS.some(x=>(lv==='all'||x.lv===lv)&&(!g||x.g===g));
-const drawTabs=()=>{const _lv=Object.keys(LVN);nclass.innerHTML=['all',..._lv.filter(k=>has(k)),..._lv.filter(k=>!has(k))].map(k=>{const n=CHS.filter(x=>(k==='all'||x.lv===k)&&x.g===ng).length,ok=has(k);return `<button data-c="${k}" class="${k===ncls?'on':''}${ok?'':' soon'}" ${ok?'':'disabled'}>${k==='all'?'All':LVN[k]}${ok?` <small>${n}</small>`:' <em>soon</em>'}</button>`}).join('');
+const drawTabs=()=>{const _lv=Object.keys(LVN);nclass.innerHTML=['all',..._lv.filter(k=>has(k,ng)),..._lv.filter(k=>!has(k,ng))].map(k=>{const n=CHS.filter(x=>(k==='all'||x.lv===k)&&x.g===ng).length,ok=has(k,ng);return `<button data-c="${k}" class="${k===ncls?'on':''}${ok?'':' soon'}" ${ok?'':'disabled'}>${k==='all'?'All':LVN[k]}${ok?` <small>${n}</small>`:' <em>soon</em>'}</button>`}).join('');
 nclass.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{ncls=b.dataset.c;nall=false;drawTabs();renderLib()});
 nlang.innerHTML=Object.keys(GN).map(g=>{const ok=has('all',g);return `<button data-g="${g}" class="${g===ng?'on':''}${ok?'':' soon'}" ${ok?'':'disabled'} role="radio" aria-checked="${g===ng}">${GN[g]}${ok?'':' <em>soon</em>'}</button>`}).join('');
 nlang.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{ng=b.dataset.g;nall=false;drawTabs();renderLib()})};
