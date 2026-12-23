@@ -183,8 +183,29 @@ h2 .serif{font-style:italic}
 .gal button:nth-child(2){animation-delay:.08s}.gal button:nth-child(3){animation-delay:.16s}
 @keyframes dealin{from{opacity:0;translate:0 40px}}
 /* flashcards */
-.fct{margin:0 0 20px}.fcnav{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}.fcnav span{font-size:14px;color:var(--mut);min-width:150px;text-align:center}.fcnav button:disabled{opacity:.4;cursor:default}
-.card .fcct{font-size:12.5px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .f .qq{font-size:16.5px;margin-top:10px}.card ol{margin:10px 0 0;padding-left:20px;font-size:13.5px;color:var(--tx);line-height:1.45}.card .b p{font-size:14px;line-height:1.5;margin-top:10px}.fc .card .ans{font-size:24px;line-height:1.2}.fc .card .f,.fc .card .b{padding:20px 22px}
+.fct{margin:0 0 22px}.fcnav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}.fcnav span{font-size:14px;color:var(--mut);min-width:150px;text-align:center;font-variant-numeric:tabular-nums}.fcnav button:disabled{opacity:.4;cursor:default}
+.fc .card{--ac:#0f9d6e;--ac2:#0d7f75;height:330px;transition:transform .5s var(--ease)}
+.fc .card[data-s="Chemistry"]{--ac:#e08a12;--ac2:#c2410c}.fc .card[data-s="Physics"]{--ac:#4f46e5;--ac2:#2563eb}.fc .card[data-s="Science"]{--ac:#0e9fae;--ac2:#0f766e}
+.fc .card:hover{transform:translateY(-6px)}
+@media(max-width:640px){.fc .card{height:272px}.fc .card.op1{height:345px}.fc .card.lq{height:370px}}
+.fc .card .f{padding:20px 22px 18px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 7%,#fff),#fff 45%)}
+.fc .card .f::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.fc .card .f::after{content:"?";position:absolute;right:-6px;bottom:-34px;font:italic 150px/1 Georgia,serif;color:var(--ac);opacity:.06;pointer-events:none}
+.fc .fch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc .tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);border:1px solid color-mix(in srgb,var(--ac) 22%,#fff);padding:5px 10px;border-radius:999px}
+.fc .tag i{width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.fc .num{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:600}
+.fc .card .qq{font-size:17.5px;font-weight:650;color:var(--ink);margin-top:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;flex:none}.fc .card.lq .qq{font-size:15.5px}.fc .card.lq .hint{display:none}.fc .card.lq .ops span{font-size:12px;padding:5px 7px}
+.fc .ops{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;margin-top:16px}.fc .ops.one{grid-template-columns:1fr;grid-auto-rows:auto;gap:6px}.fc .ops.one span{padding:5px 9px}
+.fc .ops span{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.25;color:var(--tx);background:#fff;border:1px solid var(--line2);border-radius:11px;padding:6px 8px;min-width:0;overflow:hidden}
+.fc .ops i{font-style:normal;min-width:0;overflow-wrap:break-word;hyphens:auto}.fc .ops b{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;color:#fff;background:var(--ac)}
+.fc .card .hint{margin-top:auto;padding-top:10px;font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.fc .card .b{padding:22px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(150deg,var(--ac),var(--ac2));border:0}
+.fc .card .b .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.fc .card .ans{font:500 25px/1.2 Georgia,serif;margin-top:10px;color:#fff}
+.fc .card .ans em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);font-weight:700;font-size:14px;line-height:1;font-family:Inter,system-ui,sans-serif;margin-right:8px;vertical-align:4px}
+.fc .card .b p{font-size:14px;line-height:1.5;margin-top:12px;color:rgba(255,255,255,.92)}
+.fc .card .b small{margin-top:auto;font-size:12px;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
 .fc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{perspective:1200px;height:290px;cursor:pointer;background:none;border:0;font:inherit;text-align:left}
 .card .in{position:relative;width:100%;height:100%;transition:transform .8s var(--ease);transform-style:preserve-3d}
@@ -638,7 +659,8 @@ const FC=[['Genetics','Who proved DNA is the genetic material?','Hershey & Chase
 ['Molecular basis','Who proposed the lac operon model?','Jacob & Monod','An inducible operon in E. coli, switched on by lactose.']];
 const fcEl=document.getElementById('fc'),fcT=document.getElementById('fct'),fcP=document.getElementById('fcprev'),fcN=document.getElementById('fcnext'),fcI=document.getElementById('fcinfo');
 let FCD={'NEET':FC.map(c=>['Biology',c[0],c[1],null,0,c[3],c[2]])},fcK='NEET',fcS=0;
-const fcCard=(c,i)=>{const b=document.createElement('button');b.className='card';const opts=c[3]?'<ol type="a">'+c[3].map(o=>'<li>'+o+'</li>').join('')+'</ol>':'';const ans=c[3]?c[3][c[4]]:c[6];b.innerHTML=`<div class="in"><div class="f"><span class="topic">${c[0]}</span><span class="fcct">${c[1]}</span><div class="qq">${c[2]}</div>${opts}<span class="hint">↻ Tap to reveal</span></div><div class="b"><span class="topic" style="color:#fde68a">Answer</span><div class="ans" style="margin-top:10px">${c[3]?'('+'abcd'[c[4]]+') ':''}${ans}</div><p>${c[5]}</p></div></div>`;b.onclick=()=>b.classList.toggle('flip');b.setAttribute('aria-label','Flashcard '+(i+1));return b};
+const fcCard=(c,i)=>{const b=document.createElement('button');const tl=c[2].replace(/<[^>]+>/g,'').length+(c[3]?c[3].join('').replace(/<[^>]+>/g,'').length:0);b.className='card'+(tl>115?' lq':'');const s=(c[0].split(' · ')[0])||'Science';b.dataset.s=s;const ch=(c[0].split(' · ')[1])||'';const one=c[3]&&Math.max(...c[3].map(o=>o.replace(/<[^>]+>/g,'').length))>11;if(one)b.classList.add('op1');const opts=c[3]?'<div class="ops'+(one?' one':'')+'">'+c[3].map((o,k)=>'<span><b>'+'abcd'[k]+'</b><i>'+o+'</i></span>').join('')+'</div>':'';const ans=c[3]?'<em>'+'abcd'[c[4]]+'</em>'+c[3][c[4]]:c[6];b.innerHTML=`<div class="in"><div class="f"><div class="fch"><span class="tag"><i></i>${s}${ch?' · '+ch:''}</span><span class="num">#${i+1}</span></div><div class="qq">${c[2]}</div>${opts}<span class="hint">↻ Think, then tap to reveal</span></div><div class="b"><span class="lbl">Answer</span><div class="ans">${ans}</div><p>${c[5]}</p><small>${c[1]}</small></div></div>`;b.title=c[1];b.onclick=()=>b.classList.toggle('flip');b.setAttribute('aria-label','Flashcard '+(i+1)+': '+c[2].replace(/<[^>]+>/g,''));return b};
+
 const fcShow=()=>{const L=FCD[fcK]||[];fcEl.innerHTML='';L.slice(fcS,fcS+8).forEach((c,i)=>fcEl.appendChild(fcCard(c,fcS+i)));fcI.textContent=L.length?`Cards ${fcS+1}–${Math.min(fcS+8,L.length)} of ${L.length}`:'';fcP.disabled=fcS===0;fcN.disabled=fcS+8>=L.length;fcN.textContent=fcS+8>=L.length?'All done ✓':'Next 8 →'};
 const fcTabs=()=>{fcT.innerHTML=Object.keys(FCD).map(k=>`<button role="tab" data-k="${k}" class="${k===fcK?'on':''}">${k==='NEET'?'NEET':'Class '+k}<small>${FCD[k].length}</small></button>`).join('');fcT.querySelectorAll('button').forEach(b=>b.onclick=()=>{fcK=b.dataset.k;fcS=0;fcTabs();fcShow()})};
 const fcTop=()=>window.scrollTo({top:fcT.getBoundingClientRect().top+scrollY-100,behavior:'smooth'});fcP.onclick=()=>{fcS=Math.max(0,fcS-8);fcShow();fcTop()};fcN.onclick=()=>{fcS+=8;fcShow();fcTop()};
