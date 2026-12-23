@@ -1077,7 +1077,7 @@ const CHS=[
  {lv:'12p',g:'en',no:14,t:'Semiconductor Electronics',h:'',s:'p12-14-semiconductor-electronics-en',p:5}
 ];
 const pvs=document.getElementById('pvs');
-const LVN={'6':'Class 6','7':'Class 7','8':'Class 8','9':'Class 9','10':'Class 10','11':'Class 11','11c':'Class 11 Chemistry','11p':'Class 11 Physics','12':'Class 12','12c':'Class 12 Chemistry','12p':'Class 12 Physics','bsc':'B.Sc.','msc':'M.Sc.'},GN={bi:'English + हिंदी',hi:'हिंदी माध्यम',en:'English'};
+const LVN={'6':'Class 6','7':'Class 7','8':'Class 8','9':'Class 9','10':'Class 10','11':'Class 11 Biology','11c':'Class 11 Chemistry','11p':'Class 11 Physics','12':'Class 12 Biology','12c':'Class 12 Chemistry','12p':'Class 12 Physics','bsc':'B.Sc.','msc':'M.Sc.'},GN={bi:'English + हिंदी',hi:'हिंदी माध्यम',en:'English'};
 const grpKey=x=>x.lv+'|'+x.g;const grps=[...new Set(CHS.map(grpKey))];
 pvs.innerHTML=grps.map(k=>{const [lv,g]=k.split('|');return `<optgroup label="${LVN[lv]}${g==='bi'?'':' · '+GN[g]}">`+CHS.map((x,i)=>grpKey(x)===k?`<option value="${i}">Ch ${x.no} · ${x.t}</option>`:'').join('')+'</optgroup>'}).join('');
 const showCh=i=>{const x=CHS[i];pvs.value=i;document.getElementById('pvc').textContent=x.p+' pages · view only';
