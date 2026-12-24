@@ -449,6 +449,15 @@ footer a:hover{color:var(--ink)}
 .qnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);transition:.3s var(--ease)}
 .qnav button:hover{background:var(--ink);color:#fff}
 @media(max-width:640px){.qnav{display:none}.qhead{padding-right:0}}
+.yt-l{color:#d62828!important;font-weight:600;white-space:nowrap}
+.btn-yt{background:#e62117;color:#fff;border:1px solid #e62117}
+.btn-yt:hover{background:#c41a12}
+.ytbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 22px;padding:14px 18px;border-radius:18px;background:linear-gradient(90deg,#fff1f0,#fff8e6);border:1px solid #f6c9c4}
+.ytbar .yic{flex:0 0 auto;width:44px;height:32px;border-radius:9px;background:#e62117;display:grid;place-items:center}
+.ytbar .yic svg{width:16px;height:16px;fill:#fff}
+.ytbar p{flex:1 1 260px;margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.ytbar p small{display:block;color:#6b5b55;font-size:13px}
+@media(max-width:640px){.ytbar .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -457,7 +466,7 @@ footer a:hover{color:var(--ink)}
 
 <nav class="nav">
   <a href="#top" class="brand">Sarita <em class="gt">Dhayal</em></a>
-  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#credentials">Credentials</a>
+  <a class="l" href="#about">About</a><a class="l" href="#expertise">Expertise</a><a class="l" href="#notes">Free Notes</a><a class="l" href="#credentials">Credentials</a><a class="l yt-l" href="https://www.youtube.com/@Siya_Dhayal?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
   <a class="cta-s" href="#contact">Let's talk <span>→</span></a>
 </nav>
 
@@ -474,6 +483,7 @@ footer a:hover{color:var(--ink)}
       <div class="btns rv d3">
         <a href="#contact" class="btn btn-p">Work with me <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
         <a href="#notes" class="btn btn-g">Free NEET notes</a>
+        <a href="https://www.youtube.com/@Siya_Dhayal?sub_confirmation=1" class="btn btn-yt" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
       </div>
     </div>
     <div class="stage rv d2">
@@ -553,6 +563,7 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="nstats"><div><b id="nsCh">32</b><span>chapters</span></div><div><b id="nsPg">296</b><span>pages</span></div><div><b id="nsLv">2</b><span>levels · more coming</span></div></div>
     </div>
+    <div class="ytbar rv"><span class="yic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><p><b>Revise daily on YouTube:</b> 1-minute concept Shorts, a Quick Revision Sheet every morning and 4 NEET/board quiz questions every day. <small>रोज़ एक रिवीजन शीट + 4 क्विज़ – YouTube पर @Siya_Dhayal</small></p><a class="btn btn-yt" href="https://www.youtube.com/@Siya_Dhayal?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe – it's free</a></div>
     <div class="nbar rv">
       <div class="nfil"><div class="ntabs" id="nclass" role="tablist"></div><div class="nlang" id="nlang" role="radiogroup" aria-label="Language"></div></div>
       <label class="nsearch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="nq" type="search" placeholder="Search a chapter… e.g. heart, DNA, कोशिका" aria-label="Search chapters"></label>
@@ -616,13 +627,13 @@ footer a:hover{color:var(--ink)}
       <h2>Let's make science <span class="serif">make sense.</span></h2>
       <p>Open to online tutoring, biology content, subject-matter and education-support roles: full-time, part-time or freelance.</p>
       <div class="mail"><span>saritadhayal2217@gmail.com</span><button class="copy" id="copy">Copy email</button></div>
-      <div class="btns"><button class="btn btn-p" data-open>Send a message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+      <div class="btns"><button class="btn btn-p" data-open>Send a message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button><a class="btn btn-g" href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn btn-g" href="https://www.youtube.com/@Siya_Dhayal?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube @Siya_Dhayal</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="y">2026</span> Sarita Dhayal · Gandhinagar, India · Working remotely</span><span><a href="#top">Back to top ↑</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Sarita Dhayal · Gandhinagar, India · Working remotely</span><span><a href="https://www.youtube.com/@Siya_Dhayal?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a> · <a href="https://www.linkedin.com/in/sarita-dhayal/" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top ↑</a></span></div></footer>
 <div class="toast" id="toast">Email copied ✓</div>
 
 <div class="pv" id="pvw" role="dialog" aria-label="Full chapter notes"><div class="pvh"><div class="pvl"><select id="pvs" aria-label="Choose chapter"></select><span id="pvc"></span></div><button class="pvx" aria-label="Close">✕</button></div><div class="pvb" id="pvb"></div></div>
